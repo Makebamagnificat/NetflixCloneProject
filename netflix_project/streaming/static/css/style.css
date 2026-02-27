@@ -1,0 +1,11 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+
+body { font-family: Arial, sans-serif; background-color: #141414; color: white; }
+.video-row { display: flex; overflow-x: auto; gap: 15px; padding: 10px; }
+.video-card img { width: 200px; border-radius: 5px; }
+button { background-color: #e50914; color: white; border: none; padding: 5px 10px; cursor: pointer; border-radius: 3px; }
+button:hover { background-color: #f40612; }

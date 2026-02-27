@@ -1,0 +1,14 @@
+<h1>Profiles</h1>
+<ul>
+  {% for profile in profiles %}
+    <li>{{ profile.name }} - <img src="{{ profile.avatar.url }}" width="50"/></li>
+  {% endfor %}
+</ul>
+<a href="{% url 'add_profile' %}">Add New Profile</a>
+
+<h1>Add Profile</h1>
+<form method="POST" enctype="multipart/form-data">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">Save</button>
+</form>

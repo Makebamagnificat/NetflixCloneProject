@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Subscribe</title>
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+<h2>Subscribe</h2>
+<form method="POST">
+    {% csrf_token %}
+    <button type="submit">Pay & Subscribe</button>
+</form>
+<a href="{% url 'home' %}">Back to Home</a>
+</body>
+</html>

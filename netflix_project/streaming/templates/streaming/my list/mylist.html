@@ -1,0 +1,12 @@
+<!-- templates/mylist.html -->
+<h1>My List</h1>
+<ul>
+  {% for item in mylist %}
+    <li>
+      {{ item.movie.title }}
+      <a href="{% url 'remove_from_mylist' item.movie.id %}">Remove</a>
+    </li>
+  {% empty %}
+    <li>No movies yet!</li>
+  {% endfor %}
+</ul>

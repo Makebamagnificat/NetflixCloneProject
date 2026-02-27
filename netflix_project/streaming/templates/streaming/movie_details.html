@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>{{ movie.title }}</title>
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+<h2>{{ movie.title }}</h2>
+<movie width="800" controls>
+    <source src="{{ movie.file.url }}" type="movie/mp4">
+</movie>
+<p>{{ movie.description }}</p>
+<a href="{% url 'home' %}">Back to Home</a>
+</body>
+</html>
+
+
+<!-- templates/movie_detail.html -->
+<h1>{{ movie.title }}</h1>
+<img src="{{ movie.thumbnail.url }}" alt="{{ movie.title }}" width="200">
+
+<video width="640" height="360" controls>
+  <source src="{{ movie.file.url }}" type="video/mp4">
+  Your browser does not support the video tag.
+</video>
+
+{% if movie.preview %}
+<h3>Preview</h3>
+<video width="320" height="180" controls>
+  <source src="{{ movie.preview.url }}" type="video/mp4">
+</video>
+{% endif %}
+
+<p>{{ movie.description }}</p>
+
+{% load static %}
+<html>
+<head>
+    <link href="{% static 'streaming/css/output.css' %}" rel="stylesheet">
+</head>
+<body>
+    <h1 class="text-3xl font-bold">{{ movie.title }}</h1>
+    <video width="720" controls>
+        <source src="{{ movie_file.url }}" type="movie/mp4">
+        Your browser does not support the video tag.
+    </video>
+    <p>{{ movie.description }}</p>
+</body>
+</html>
+
+{% if user.is_authenticated %}
+    <form method="post" action="{% url 'add_to_mylist' movie.id %}">
+        {% csrf_token %}
+        <button class="bg-blue-500 text-white px-4 py-2 rounded">Add to MyList</button>
+    </form>
+{% endif %}
+
+{% if history %}
+<div class="w-full bg-gray-200 h-2 mt-2">
+    <div class="bg-blue-500 h-2" style="width: {{ history.progress|floatformat:0 }}%;"></div>
+</div>
+{% endif %}
+
+

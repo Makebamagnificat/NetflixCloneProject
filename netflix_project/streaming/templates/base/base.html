@@ -1,0 +1,39 @@
+<form method="GET" action="{% url 'search_movies' %}">
+  <input type="text" name="q" placeholder="Search movies...">
+  <button type="submit">Search</button>
+</form>
+
+<link href="{% static 'streaming/css/output.css' %}" rel="stylesheet">
+
+<link href="{% static 'streaming/css/output.css' %}" rel="stylesheet">
+<h1 class="text-4xl font-bold text-red-500">Hello Tailwind!</h1>
+
+{% if user.is_authenticated %}
+<form method="post" action="{% url 'add_review' movie.id %}">
+    {% csrf_token %}
+    <label>Rating (1-5)</label>
+    <input type="number" name="rating" min="1" max="5">
+    <textarea name="comment" placeholder="Write a review..."></textarea>
+    <button type="submit">Submit Review</button>
+</form>
+{% endif %}
+
+<h2>Reviews</h2>
+{% for review in reviews %}
+<div class="border p-2 mb-2">
+    <strong>{{ review.user.username }}:</strong> {{ review.rating }} ★
+    <p>{{ review.comment }}</p>
+</div>
+{% empty %}
+<p>No reviews yet.</p>
+{% endfor %}
+
+<h3>Recommended</h3>
+<div class="grid grid-cols-4 gap-4">
+    {% for rec in recommended %}
+    <a href="{% url 'movie_detail' rec.id %}">
+        <img src="{{ rec.thumbnail.url }}" class="w-full h-32 object-cover">
+        <p>{{ rec.title }}</p>
+    </a>
+    {% endfor %}
+</div>

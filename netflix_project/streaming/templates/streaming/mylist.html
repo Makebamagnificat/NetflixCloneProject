@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>My List</title>
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+<h2>My List</h2>
+<ul>
+    {% for item in items %}
+    <li>{{ item.movie.title }}</li>
+    {% empty %}
+    <li>Your list is empty.</li>
+    {% endfor %}
+</ul>
+<a href="{% url 'home' %}">Back to Home</a>
+</body>
+</html>

@@ -1,0 +1,11 @@
+# Django long-term support (LTS) version for Windows
+django>=4.2,<5
+
+# Stripe for subscription/payment integration
+stripe
+
+# Image handling for thumbnails
+pillow
+
+# Gunicorn (optional, for deployment)
+gunicorn

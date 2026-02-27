@@ -1,0 +1,17 @@
+/* test.css - for checking static files */
+body {
+    background-color: #1a1a1a;   /* dark background for Netflix style */
+    color: #ffffff;               /* white text */
+    font-family: Arial, sans-serif;
+    text-align: center;
+    padding: 50px;
+}
+
+h1 {
+    color: #e50914;               /* Netflix red */
+    font-size: 48px;
+}
+
+p {
+    font-size: 20px;
+}

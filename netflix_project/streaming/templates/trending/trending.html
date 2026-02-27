@@ -1,0 +1,6 @@
+<h2>Trending Movies</h2>
+<ul>
+  {% for movie in movies %}
+    <li><a href="{% url 'movie_detail' movie.id %}">{{ movie.title }}</a> - {{ movie.popularity }} views</li>
+  {% endfor %}
+</ul>

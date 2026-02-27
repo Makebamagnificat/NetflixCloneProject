@@ -1,0 +1,8 @@
+<h1>{{ category.name }}</h1>
+<ul>
+  {% for movie in movies %}
+    <li><a href="{% url 'movie_detail' movie.id %}">{{ movie.title }}</a></li>
+  {% empty %}
+    <li>No movies in this category yet.</li>
+  {% endfor %}
+</ul>
